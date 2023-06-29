@@ -22,6 +22,25 @@ def calculate_organic_shapes(coordinates, min_x, min_y, max_x, max_y):
         
         shapes.append((x, y, radius))
     
+    # Adjust the positions to prevent collision
+    for i in range(num_dots):
+        x1, y1, r1 = shapes[i]
+        for j in range(i+1, num_dots):
+            x2, y2, r2 = shapes[j]
+            distance = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
+            min_distance = r1 + r2
+            
+            if distance < min_distance:
+                # Calculate the new positions based on the desired distance between circles
+                ratio = min_distance / distance
+                x1_new = x1 + (x2 - x1) * (ratio - 1) / 2
+                y1_new = y1 + (y2 - y1) * (ratio - 1) / 2
+                x2_new = x2 - (x2 - x1) * (ratio - 1) / 2
+                y2_new = y2 - (y2 - y1) * (ratio - 1) / 2
+                
+                shapes[i] = (x1_new, y1_new, r1)
+                shapes[j] = (x2_new, y2_new, r2)
+    
     return shapes
 
 def plot_organic_shapes(shapes, coordinates, min_x, min_y, max_x, max_y):
