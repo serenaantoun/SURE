@@ -52,11 +52,9 @@ min_x = min_y = 0 # this makes to be 0
 max_x = max_y = float(input("Enter the length of your axes (in units): "))
 
 # Get user input for coordinates
-coordinates = []
-for i in range(4):
-    x = float(input(f"Enter x-coordinate for dot {i+1}: "))
-    y = float(input(f"Enter y-coordinate for dot {i+1}: "))
-    coordinates.append((x, y))
+coordinates = input("Enter the coordinates (x1 y1, x2 y2,...): ")
+coordinates = [tuple(map(float, coord.split())) for coord in coordinates.split(',')]
+### needs to be like (x1, y1) (x2, y2) or x1, y1 x1, y2
 
 # Calculate and display the organic shapes
 shapes = calculate_organic_shapes(coordinates, min_x, min_y, max_x, max_y)
