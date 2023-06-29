@@ -48,9 +48,9 @@ def plot_organic_shapes(shapes, coordinates, min_x, min_y, max_x, max_y):
     plt.show()
 
 # Get user input for rectangle coordinates
-min_x = 0
+min_x = 0 # this makes to be 0 
 max_x = float(input("Enter maximum x-coordinate for the rectangle: "))
-min_y = 0
+min_y = 0 # this makes to be 0
 max_y = float(input("Enter maximum y-coordinate for the rectangle: "))
 
 # Get user input for coordinates
