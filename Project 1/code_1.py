@@ -4,7 +4,7 @@ from skimage import io         # Only needed for web grabbing images, use cv2.im
 
 # Read image; add an additional hole; find contours with hierarchy
 blob = io.imread('https://i.stack.imgur.com/Ga5Pe.png')
-cv2.circle(blob, (380, 120), 25, 0, cv2.FILLED)
+#cv2.circle(blob, (380, 120), 25, 0, cv2.FILLED)
 contours, hier = cv2.findContours(blob, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
 
 # Define sufficient enough colors for blobs
