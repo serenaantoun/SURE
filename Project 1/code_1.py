@@ -14,14 +14,15 @@ colors = [(255, 0, 0), (0, 255, 0), (0, 0, 255)]
 blob_idx = np.squeeze(np.where(hier[0, :, 3] == -1))
 
 # Initialize blob images
-blob_imgs = []
-
+#blob_imgs = []
+combined_img = np.zeros((blob.shape[0], blob.shape[1], 3), np.uint8)
 # Iterate all blobs
 k = 0
 for b_idx in np.nditer(blob_idx):
 
     # Add outer contour of blob to list
-    blob_cnts = [contours[b_idx]]
+    #blob_cnts = [contours[b_idx]]
+    cv2.drawContours(combined_img, contours, b_idx, colors[k], 2)
 
     # Add inner contours of blob to list, if present
     cnt_idx = np.squeeze(np.where(hier[0, :, 3] == b_idx))
