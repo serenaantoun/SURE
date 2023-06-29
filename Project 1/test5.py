@@ -1,39 +1,68 @@
-import math 
+import math
+import matplotlib.pyplot as plt
 
-def calculate_organic_shapes(coordinates, center_x):
-    # center of the circle
-    # Get user input
-    center_x = float(input("Enter minimum x-coordinate for the circle: "))
-    center_y = float(input("Enter maximum x-coordinate for the circle: "))
+def calculate_organic_shapes(coordinates, min_x, min_y, max_x, max_y):
+    num_dots = len(coordinates)
+    shapes = []
+    
+    # Calculate the dimensions of the rectangle
+    width = max_x - min_x
+    height = max_y - min_y
+    
+    # Calculate the maximum possible size of the circles based on the number of dots
+    max_radius = min(width, height) / (4 * math.ceil(math.sqrt(num_dots)))
+    
+    for i in range(num_dots):
+        x = coordinates[i][0]
+        y = coordinates[i][1]
+        
+        # Determine the radius of the circle based on the position of the dot within the rectangle
+        radius = min(x - min_x, max_x - x, y - min_y, max_y - y)
+        radius = min(radius, max_radius)
+        
+        shapes.append((x, y, radius))
+    
+    return shapes
 
-    # radius of the circle
-    r = 3
+def plot_organic_shapes(shapes, coordinates, min_x, min_y, max_x, max_y):
+    for shape in shapes:
+        x, y, radius = shape
+        circle = plt.Circle((x, y), radius, color='b', fill=False)
+        plt.gca().add_patch(circle)
+    
+    # Plot the dots
+    x_values = [coord[0] for coord in coordinates]
+    y_values = [coord[1] for coord in coordinates]
+    plt.scatter(x_values, y_values, color='r')
+    
+    # Plot the main rectangle border
+    rectangle = plt.Rectangle((min_x, min_y), max_x - min_x, max_y - min_y, color='k', fill=False)
+    plt.gca().add_patch(rectangle)
+    
+    # Adjust the axis limits to include the shapes and some padding
+    padding = 0.2
+    plt.xlim(min_x - padding, max_x + padding)
+    plt.ylim(min_y - padding, max_y + padding)
+    
+    plt.gca().set_aspect('equal', adjustable='box')
+    plt.show()
 
-    # automatic calculation of the step size to get all of the 
-    # integer x, y coords around the circle
-    factor = int(r / 10)
+# Get user input for rectangle coordinates
+min_x = float(input("Enter minimum x-coordinate for the rectangle: "))
+max_x = float(input("Enter maximum x-coordinate for the rectangle: "))
+min_y = float(input("Enter minimum y-coordinate for the rectangle: "))
+max_y = float(input("Enter maximum y-coordinate for the rectangle: "))
 
-    if factor == 0:
-        factor = 1
-    else:
-        factor *= 100
+# Get user input for coordinates
+coordinates = []
+for i in range(4):
+    x = float(input(f"Enter x-coordinate for dot {i+1}: "))
+    y = float(input(f"Enter y-coordinate for dot {i+1}: "))
+    coordinates.append((x, y))
 
-    step_size = 0.01 / factor
+# Calculate and display the organic shapes
+shapes = calculate_organic_shapes(coordinates, min_x, min_y, max_x, max_y)
+plot_organic_shapes(shapes, coordinates, min_x, min_y, max_x, max_y)
 
-    #Generated vertices
-    quad = set()
-    count = 0
-    half_pi = math.pi / 2
-
-    while count < half_pi:
-        quad.add((int(round(r * math.cos(count))), int(round(r * math.sin(count)))))
-        count += step_size 
-
-    coords = (
-        list((x + center_x, y + center_y) for x, y in quad) + 
-        list((-x + center_x, y + center_y) for x, y in quad) + 
-        list((-x + center_x, -y + center_y) for x, y in quad) + 
-        list((x + center_x, -y + center_y) for x, y in quad)
-    )
 
 
