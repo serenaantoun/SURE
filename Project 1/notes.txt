@@ -10,3 +10,5 @@ This allows the regions to have gaps between each other. But some like the outer
 
 - Lastly, I had a hard time removing the lines passed the rectangle border, so if someone moves the graph around you can see the lines surpassing the border. 
 If not, it’s totally fine.
+
+- Too many lines connecting from the separation. Should be full gaps.
