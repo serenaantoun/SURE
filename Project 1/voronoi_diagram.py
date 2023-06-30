@@ -13,6 +13,19 @@ coordinate_pattern = r"\((-?\d+(\.\d+)?), (-?\d+(\.\d+)?)\)"
 matches = re.findall(coordinate_pattern, coordinate_input)
 points = [[float(match[0]), float(match[2])] for match in matches]
 
+# Calculate the coordinates for the outside points
+outside_points = [[0, 0],
+                  [0, height],
+                  [width, 0],
+                  [width, height],
+                  [width/2, 0],
+                  [width/2, height],
+                  [0, height/2],
+                  [width, height/2]]
+
+# Add the outside points to the list of coordinates
+points.extend(outside_points)
+
 # Define the number of iterations for Lloyd's clustering algorithm
 num_iterations = 1
 
@@ -39,8 +52,12 @@ for _ in range(num_iterations):
     ax.plot([0, 0, width, width, 0], [0, height, height, 0, 0], 'k-')
 
     # Plot the coordinated dots in black with smaller size
-    for point in points:
+    for i, point in enumerate(points[:-8]):  # Exclude the last 8 points
         ax.plot(point[0], point[1], 'ko', markersize=2)
+    
+    # Plot the outside coordinates as black with smaller size
+    for point in points[-8:]:  # Plot only the last 8 points
+        ax.plot(point[0], point[1], 'ko', markersize=1)
 
     # Set the plot limits to include the entire rectangle
     ax.set_xlim(0, width)
@@ -51,6 +68,14 @@ for _ in range(num_iterations):
 
     # Display the plot for each iteration
     plt.show()
+
+
+
+
+
+
+
+
 
 
 
