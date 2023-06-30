@@ -21,9 +21,9 @@ max_x = np.max(data_points[:, 0]) + 1
 min_y = np.min(data_points[:, 1]) - 1
 max_y = np.max(data_points[:, 1]) + 1
 
-# Plotting the data points and lines
+# Plotting the data points and lines with thicker width
 fig, ax = plt.subplots()
-voronoi_plot_2d(vor, ax=ax, show_vertices=False, line_colors='k', line_width=1)
+voronoi_plot_2d(vor, ax=ax, show_vertices=False, line_colors='k', line_width=3)
 ax.plot(data_points[:, 0], data_points[:, 1], 'ko')
 ax.set_xlim(min_x, max_x)
 ax.set_ylim(min_y, max_y)
