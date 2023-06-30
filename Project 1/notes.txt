@@ -2,6 +2,8 @@ Notes & Concerns (for later development):
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 - Voronoi’s dashed lines have a meaning. They are infinite. I don’t think they can change to a solid state… but I may be wrong.
+UPDATE: They can be changed to solid if we place coordinated dots surrounding the rectangles dimension/border. 
+They are infinite because of the empty space/lack of nearby points surrounding the corners/outlines of the rectangle.
 
 - Less coordinated dots means less lines to fill in the rectangle. It will not touch the borders of the rectangle if it has like 3 dots.
 
@@ -11,4 +13,4 @@ This allows the regions to have gaps between each other. But some like the outer
 - Lastly, I had a hard time removing the lines passed the rectangle border, so if someone moves the graph around you can see the lines surpassing the border. 
 If not, it’s totally fine.
 
-- Too many lines connecting from the separation. Should be full gaps.
+- Too many lines connecting from the separation. Should be full gaps (no middle line).
