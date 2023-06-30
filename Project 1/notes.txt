@@ -1,8 +1,12 @@
 Notes & Concerns (for later development):
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 - Voronoi’s dashed lines have a meaning. They are infinite. I don’t think they can change to a solid state… but I may be wrong.
+
 - Less coordinated dots means less lines to fill in the rectangle. It will not touch the borders of the rectangle if having like 3 dots.
+
 - Fill color is not a functionality of the voronoi library. So I created smaller voronoi regions within the original regions that has a hard coded scaling factor of 0.10 for now. 
 This allows the regions to have gaps between each other. But some like the outer coordinates and infinite regions are having issues (gaps aren't even or appearing).
+
 - Lastly, I had a hard time removing the lines passed the rectangle border, so if someone moves the graph around you can see the lines surpassing the border. 
 If not, it’s totally fine.
