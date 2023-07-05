@@ -7,7 +7,13 @@ data_points = np.array([[1, 2], [2, 4], [3, 2], [4, 4], [5, 1], [6, 3], [7, 2]])
 
 # Compute the Voronoi diagram
 vor = Voronoi(data_points)
-
+# Print out Verticies
+print("Voronoi Vertices:")
+for vertex in vor.vertices:
+    x, y = vertex
+    if x > 0 and y > 0:
+        print(f"x: {x}, y: {y}")
+        
 # Separate each data point into its own group
 groups = []
 for region in vor.regions:

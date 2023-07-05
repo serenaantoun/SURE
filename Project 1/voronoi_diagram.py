@@ -37,10 +37,10 @@ fig, ax = plt.subplots()  # Create a new plot
 for region in vor.regions:  # Iterate over each region in the Voronoi diagram
     if region and -1 not in region:  # Exclude invalid regions and infinite regions
         polygon = [vor.vertices[i] for i in region]  # Get the vertices of the region
+        # print (polygon) // correct offset 
         polygon = np.array(polygon)  # Convert the polygon to a NumPy array
         centroid = np.mean(polygon, axis=0)  # Compute the centroid of the polygon
         smaller_polygon = polygon + (centroid - polygon) * scaling_factor  # Scale the polygon towards the centroid
-
         # Plot the smaller Voronoi region
         ax.fill(smaller_polygon[:, 0], smaller_polygon[:, 1], 'white', edgecolor='black')  # Fill the region with white color and black edges
 
