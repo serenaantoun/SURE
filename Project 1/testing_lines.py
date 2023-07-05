@@ -1,41 +1,75 @@
 import numpy as np
 from scipy.spatial import Voronoi, voronoi_plot_2d
 import matplotlib.pyplot as plt
+import re
 
-# Generate example data points
-#data_points = np.array([[1, 2], [2, 4], [3, 2], [4, 4], [5, 1], [6, 3], [7, 2]])
-data_points = np.array([
-    [10, 20], [30, 40], [50, 60], [25, 70], [40, 10], [55, 30], [5, 50], [15, 65],
+# Get the dimensions of the rectangle from the user
+width, height = map(float, input("Enter the width and height of the rectangle (separated by a space): ").split())
 
-])
+# Get the coordinates from the user
+print("Enter the coordinates in the format '(x, y)', separated by commas:")
+coordinate_input = input()
+coordinate_pattern = r"\((-?\d+(\.\d+)?), (-?\d+(\.\d+)?)\)"
+matches = re.findall(coordinate_pattern, coordinate_input)
+data_points = np.array([[float(match[0]), float(match[2])] for match in matches])
 
-# Compute the Voronoi diagram
-vor = Voronoi(data_points)
+# Calculate the coordinates for the outside points
+outside_points = [
+    [-6.5, -6.5],
+    [-6.5, height + 6.5],
+    [width + 6.5, -6.5],
+    [width + 6.5, height + 6.5],
+    [width / 2, -6.5],
+    [width / 2, height + 6.5],
+    [-6.5, height / 2],
+    [width + 6.5, height / 2],
+    [width / 4, -6.5],
+    [width / 4, height + 6.5],
+    [3 * width / 4, -6.5],
+    [3 * width / 4, height + 6.5],
+    [-6.5, height / 4],
+    [width + 6.5, height / 4],
+    [-6.5, 3 * height / 4],
+    [width + 6.5, 3 * height / 4],
+    [width / 8, -6.5],
+    [width / 8, height + 6.5],
+    [7 * width / 8, -6.5],
+    [7 * width / 8, height + 6.5],
+    [-6.5, height / 8],
+    [width + 6.5, height / 8],
+    [-6.5, 7 * height / 8],
+    [width + 6.5, 7 * height / 8],
+]
 
-# Print out Verticies
-print("Voronoi Vertices:")
-for vertex in vor.vertices:
-    x, y = vertex
-    if x > 0 and y > 0:
-        print(f"x: {x}, y: {y}")
+# Combine data points and outside points
+combined_points = np.concatenate((data_points, outside_points))
 
-# Separate each data point into its own group
-groups = []
-for region in vor.regions:
-    group = [v for v in region if v >= 0]
-    if len(group) > 0:
-        groups.append(group)
+# Compute the Voronoi diagram with combined points
+vor_combined = Voronoi(combined_points)
 
-# Get the bounding box of the Voronoi diagram
-min_x = np.min(data_points[:, 0]) - 1
-max_x = np.max(data_points[:, 0]) + 1
-min_y = np.min(data_points[:, 1]) - 1
-max_y = np.max(data_points[:, 1]) + 1
-
-# Plotting the data points and lines with thicker width
+# Plotting the data points and lines with smaller width and smaller dots
 fig, ax = plt.subplots()
-voronoi_plot_2d(vor, ax=ax, show_vertices=False, line_colors='k', line_width=2)
-ax.plot(data_points[:, 0], data_points[:, 1], 'ko')
-ax.set_xlim(min_x, max_x)
-ax.set_ylim(min_y, max_y)
+voronoi_plot_2d(vor_combined, ax=ax, show_vertices=False, line_colors='k', line_width=1)  # Adjust line_width here
+ax.plot(data_points[:, 0], data_points[:, 1], 'ko', markersize=1, markeredgewidth=0)  # Adjust markersize and markeredgewidth here
+ax.set_xlim(-10, width + 10)  # Adjust x-axis limits as needed
+ax.set_ylim(-10, height + 10)  # Adjust y-axis limits as needed
+ax.set_aspect('equal')
+
+# Draw the rectangle border
+# rect_x = [0, width, width, 0, 0]
+# rect_y = [0, 0, height, height, 0]
+
+# ax.plot(rect_x, rect_y, 'r-', linewidth=2)  # Adjust line style & color
+ax.plot([0, 0, width, width, 0], [0, height, height, 0, 0], 'k-')
+
+# Remove blue outline and plot the outside coordinates as white with smaller size and no border
+for line in ax.lines:
+    line.set_color('black')
+
+# Plot the outside coordinates as white with smaller size and no border
+for point in combined_points[len(data_points):]:
+    ax.plot(point[0], point[1], 'wo', markersize=3, markeredgewidth=0, markeredgecolor='white', color='white')
+
+ax.set_xlim(0, width)
+ax.set_ylim(0, height)
 plt.show()
