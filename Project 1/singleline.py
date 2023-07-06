@@ -46,38 +46,24 @@ points.extend(outside_points)
 # Compute Voronoi diagram
 vor = Voronoi(points)
 
-# Define the scaling factor for creating smaller regions
-scaling_factor = 0.10
+# Print the coordinates and vertices
+print("Given Coordinates:")
+for i, point in enumerate(points):
+    print(f"Point {i + 1}: ({point[0]}, {point[1]})")
 
-# Find the smallest gap distance
-smallest_gap = float("inf")  # Initialize with infinity
+print("\nVoronoi Vertices:")
+for i, vertex in enumerate(vor.vertices):
+    print(f"Vertex {i + 1}: ({vertex[0]}, {vertex[1]})")
 
-for region in vor.regions:
-    if region and -1 not in region:
-        polygon = [vor.vertices[i] for i in region]
-        polygon = np.array(polygon)
-        centroid = np.mean(polygon, axis=0)
-        smaller_polygon = polygon + (centroid - polygon) * scaling_factor
-
-        # Compute the minimum distance between vertices in the smaller polygon
-        distances = np.linalg.norm(smaller_polygon - np.roll(smaller_polygon, 1, axis=0), axis=1)
-        min_distance = np.min(distances)
-
-        # Update the smallest gap if the current region has a smaller gap
-        if min_distance < smallest_gap:
-            smallest_gap = min_distance
-
-# Plot the Voronoi diagram with smaller regions
+# Plot the Voronoi diagram with original regions
 fig, ax = plt.subplots()  # Create a new plot
 for region in vor.regions:  # Iterate over each region in the Voronoi diagram
     if region and -1 not in region:  # Exclude invalid regions and infinite regions
         polygon = [vor.vertices[i] for i in region]  # Get the vertices of the region
-        # print (polygon) // correct offset 
         polygon = np.array(polygon)  # Convert the polygon to a NumPy array
-        centroid = np.mean(polygon, axis=0)  # Compute the centroid of the polygon
-        smaller_polygon = polygon + (centroid - polygon) * scaling_factor  # Scale the polygon towards the centroid
-        # Plot the smaller Voronoi region
-        ax.fill(smaller_polygon[:, 0], smaller_polygon[:, 1], 'white', edgecolor='black')  # Fill the region with white color and black edges
+        # Plot the original Voronoi region with white lines and black outline
+        ax.fill(polygon[:, 0], polygon[:, 1], 'white', edgecolor='black', linewidth=2)  # Fill the region with white color, set black outline with linewidth 0.5
+        ax.plot(polygon[:, 0], polygon[:, 1], 'white', linewidth=1)  # Plot the region lines in white with linewidth 1
 
 # Plot the rectangle and coordinates
 ax.plot([0, 0, width, width, 0], [0, height, height, 0, 0], 'k-')
@@ -88,56 +74,15 @@ for point in points[-24:]:
 
 # Plot the inner coordinates as black
 for i, point in enumerate(points[:-24]):
-    ax.plot(point[0], point[1], 'ko', markersize=2)
+    ax.plot(point[0], point[1], 'ko', markersize=1)
 
 ax.set_xlim(0, width)
 ax.set_ylim(0, height)
 ax.set_aspect('equal')
 
-# Set the smallest gap as the gap distance for all regions
-ax.set_title(f"Smallest Gap Distance: {smallest_gap}")
+ax.set_title("Crack Detection")  # Set the title of the plot
+
 plt.show()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
