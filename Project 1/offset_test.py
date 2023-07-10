@@ -62,7 +62,6 @@ for i, region in enumerate(finite_regions):
 # Calculate the duplicated regions
 duplicated_regions = []
 scale_factor = 0.7  # Adjust the scale factor to control the size of the duplicated regions
-distance_factor = 0.3  # Adjust the distance factor to control the distance between original and duplicated regions
 
 for region in finite_regions:
     if len(region) > 1:
