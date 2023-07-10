@@ -64,7 +64,7 @@ for region in vor.regions:  # Iterate over each region in the Voronoi diagram
         polygon = [vor.vertices[i] for i in region]  # Get the vertices of the region
         polygon = np.array(polygon)  # Convert the polygon to a NumPy array
         # Plot the original Voronoi region with white lines and black outline
-        ax.fill(polygon[:, 0], polygon[:, 1], 'white', edgecolor='black', linewidth=3)  # Fill the region with white color, set black outline with linewidth 0.5
+        ax.fill(polygon[:, 0], polygon[:, 1], 'white', edgecolor='white', linewidth=3)  # Fill the region with white color, set black outline with linewidth 0.5
         ax.fill(polygon[:, 0], polygon[:, 1], edgecolor='white', linewidth=2) 
 
 # Plot the rectangle and coordinates
