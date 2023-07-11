@@ -44,24 +44,6 @@ points.extend(outside_points)
 # Compute Voronoi diagram
 vor = Voronoi(points)
 
-# Assign island numbers to the islands
-island_counter = 1
-island_numbers = {}
-for i, region in enumerate(vor.regions):
-    if region and -1 not in region:
-        if tuple(region) not in island_numbers:
-            island_numbers[tuple(region)] = island_counter
-            island_counter += 1
-
-# Print the vertices for each island
-print("Vertices for each island:")
-for region in island_numbers:
-    island_index = island_numbers[region]
-    print(f"Island {island_index}:")
-    vertices = [vor.vertices[j] for j in region]
-    for vertex in vertices:
-        print(vertex)
-    print()
 
 # Plot the Voronoi diagram with smaller regions
 fig, ax = plt.subplots()  # Create a new plot
@@ -73,6 +55,31 @@ for region in vor.regions:  # Iterate over each region in the Voronoi diagram
         smaller_polygon = polygon + (centroid - polygon) * scaling_factor  # Scale the polygon towards the centroid
         # Plot the smaller Voronoi region
         ax.fill(smaller_polygon[:, 0], smaller_polygon[:, 1], 'white', edgecolor='black')  # Fill the region with white color and black edges
+
+island_counter = 1
+island_numbers = {}
+smaller_polygons = []  # List to store the smaller polygons
+
+for i, region in enumerate(vor.regions):
+    if region and -1 not in region:
+        if tuple(region) not in island_numbers:
+            island_numbers[tuple(region)] = island_counter
+            island_counter += 1
+            polygon = [vor.vertices[j] for j in region]  # Get the vertices of the region
+            polygon = np.array(polygon)  # Convert the polygon to a NumPy array
+            centroid = np.mean(polygon, axis=0)  # Compute the centroid of the polygon
+            smaller_polygon = polygon + (centroid - polygon) * scaling_factor  # Scale the polygon towards the centroid
+            smaller_polygons.append(smaller_polygon)  # Store the smaller polygon
+
+# Print the vertices for each island
+print("Vertices for each island:")
+for i, region in enumerate(island_numbers):
+    island_index = island_numbers[region]
+    print(f"Island {island_index}:")
+    vertices = smaller_polygons[i]  # Use the smaller polygon vertices
+    for vertex in vertices:
+        print(vertex)
+    print()
 
 # Plot the rectangle
 ax.plot([0, 0, width, width, 0], [0, height, height, 0, 0], 'k-')
