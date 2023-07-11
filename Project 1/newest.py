@@ -1,48 +1,28 @@
 import matplotlib.pyplot as plt
-import re
-from scipy.spatial import Voronoi
 import numpy as np
+from scipy.spatial import Voronoi
 from shapely.geometry import Polygon
+from shapely.ops import polygonize
 
-# Get the dimensions of the rectangle from the user
-width, height = map(float, input("Enter the width and height of the rectangle (separated by a space): ").split())
+# Set the number of random points
+num_points = 100
 
-# Define the desired distance between the line and the smaller regions
-desired_distance = 10.0
+# Set the dimensions of the rectangle
+width, height = 500, 500
 
-# Get the coordinates from the user
-print("Enter the coordinates in the format '(x, y)', separated by commas:")
-coordinate_input = "(10, 20), (30, 40), (50, 60), (25, 70), (40, 10), (55, 30)"
-coordinate_pattern = r"\((-?\d+(\.\d+)?), (-?\d+(\.\d+)?)\)"
-matches = re.findall(coordinate_pattern, coordinate_input)
-points = [[float(match[0]), float(match[2])] for match in matches]
-
-# Calculate the coordinates for the outside points
-outside_points = [
-    [-6.5, -6.5],
-    [-6.5, height + 6.5],
-    [width + 6.5, -6.5],
-    [width + 6.5, height + 6.5],
-    [width / 2, -6.5],
-    [width / 2, height + 6.5],
-    [-6.5, height / 2],
-    [width + 6.5, height / 2],
-    [width / 4, -6.5],
-    [width / 4, height + 6.5],
-    [3 * width / 4, -6.5],
-    [3 * width / 4, height + 6.5],
-    [-6.5, height / 4],
-    [width + 6.5, height / 4],
-    [-6.5, 3 * height / 4],
-    [width + 6.5, 3 * height / 4],
-]
-
-points.extend(outside_points)
+# Generate unique random points
+points = []
+while len(points) < num_points:
+    x, y = np.random.uniform(0, width), np.random.uniform(0, height)
+    point = (x, y)
+    if point not in points:
+        points.append(point)
 
 # Compute Voronoi diagram
 vor = Voronoi(points)
 
 # Calculate the scaling factor based on the desired distance
+desired_distance = 50
 scaling_factor = desired_distance / np.sqrt(width ** 2 + height ** 2)
 
 # Calculate the offset polygons for each island
@@ -63,7 +43,6 @@ for offset_polygon in offset_polygons:
     ax.fill(x, y, 'white', edgecolor='black')
 
 # Print the island and its vertices
-
 print("Vertices for each island:")
 for i, offset_polygon in enumerate(offset_polygons):
     island_index = i + 1
@@ -77,9 +56,9 @@ for i, offset_polygon in enumerate(offset_polygons):
 # Plot the rectangle
 ax.plot([0, 0, width, width, 0], [0, height, height, 0, 0], 'k-')
 
-# Plot the given coordinate_input points
+# Plot the generated points
 for point in points:
-    ax.plot(point[0], point[1], 'bo', markersize=4)  # Blue circles for the given points
+    ax.plot(point[0], point[1], 'bo', markersize=1)  # Blue dots for the generated points
 
 ax.set_xlim(0, width)
 ax.set_ylim(0, height)
