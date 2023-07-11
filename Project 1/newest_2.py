@@ -8,7 +8,7 @@ from shapely.ops import polygonize
 num_points = 3000
 
 # Get the dimensions of the rectangle
-width, height = 100, 100
+width, height = 2000, 2000
 
 # Generate unique random points
 points = []
