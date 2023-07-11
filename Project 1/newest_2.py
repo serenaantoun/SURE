@@ -7,7 +7,7 @@ from shapely.ops import polygonize
 # Set the number of random points
 num_points = 3000
 
-# Set the dimensions of the rectangle
+# Get the dimensions of the rectangle
 width, height = 100, 100
 
 # Generate unique random points
@@ -17,6 +17,28 @@ while len(points) < num_points:
     point = (x, y)
     if point not in points:
         points.append(point)
+
+# Define the outside points
+outside_points = [
+    [-6.5, -6.5],
+    [-6.5, height + 6.5],
+    [width + 6.5, -6.5],
+    [width + 6.5, height + 6.5],
+    [width / 2, -6.5],
+    [width / 2, height + 6.5],
+    [-6.5, height / 2],
+    [width + 6.5, height / 2],
+    [width / 4, -6.5],
+    [width / 4, height + 6.5],
+    [3 * width / 4, -6.5],
+    [3 * width / 4, height + 6.5],
+    [-6.5, height / 4],
+    [width + 6.5, height / 4],
+    [-6.5, 3 * height / 4],
+    [width + 6.5, 3 * height / 4],
+]
+
+points.extend(outside_points)
 
 # Compute Voronoi diagram
 vor = Voronoi(points)
