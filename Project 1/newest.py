@@ -44,6 +44,25 @@ points.extend(outside_points)
 # Compute Voronoi diagram
 vor = Voronoi(points)
 
+# Assign island numbers to the islands
+island_counter = 1
+island_numbers = {}
+for i, region in enumerate(vor.regions):
+    if region and -1 not in region:
+        if tuple(region) not in island_numbers:
+            island_numbers[tuple(region)] = island_counter
+            island_counter += 1
+
+# Print the vertices for each island
+print("Vertices for each island:")
+for region in island_numbers:
+    island_index = island_numbers[region]
+    print(f"Island {island_index}:")
+    vertices = [vor.vertices[j] for j in region]
+    for vertex in vertices:
+        print(vertex)
+    print()
+
 # Plot the Voronoi diagram with smaller regions
 fig, ax = plt.subplots()  # Create a new plot
 for region in vor.regions:  # Iterate over each region in the Voronoi diagram
