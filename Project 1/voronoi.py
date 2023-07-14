@@ -69,7 +69,7 @@ for i, offset_polygon in enumerate(offset_polygons):
     # Get the centroid of the island
     centroid = offset_polygon.centroid
 
-    # Skip islands with invalid centroids or empty points (this is if your offset value is too large for the coordinates )
+    # Skip islands with invalid centroids or empty points (this is if your offset value is too large for the coordinates)
     if centroid.is_valid and not centroid.is_empty:
         centroid_x, centroid_y = centroid.x, centroid.y
 
