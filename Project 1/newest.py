@@ -5,7 +5,7 @@ from shapely.geometry import Polygon
 from shapely.ops import polygonize
 
 # Set the number of random points
-num_points = 3000
+num_points = 800
 
 # Get the dimensions of the rectangle
 width, height = 2000, 2000
@@ -44,7 +44,7 @@ points.extend(outside_points)
 vor = Voronoi(points)
 
 # Calculate the scaling factor based on the desired distance
-desired_distance = 10.0
+desired_distance = 800.0
 scaling_factor = desired_distance / np.sqrt(width ** 2 + height ** 2)
 
 # Calculate the offset polygons for each island
