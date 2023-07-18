@@ -1,3 +1,7 @@
+"""
+Problem: Background is changed to black, making the islands 
+almost impossible to distinguish.
+"""
 import cv2
 import numpy as np
 from skimage import morphology

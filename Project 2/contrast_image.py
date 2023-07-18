@@ -1,3 +1,7 @@
+"""
+This program reads in the original ACF image as a gray scale and applies
+the different threshold filters on the grayscaled ACF image.
+"""
 import cv2
 from matplotlib import pyplot as plt
 

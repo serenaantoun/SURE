@@ -1,3 +1,6 @@
+"""
+Problem: Filter Not Strong Enough
+"""
 import cv2
 import numpy as np
 from matplotlib import pyplot as plt
@@ -20,7 +23,7 @@ max_val = 255
 _, inv_thresh_img = cv2.threshold(gray_img_clahe, th, max_val, cv2.THRESH_BINARY_INV)
 
 # Apply Gaussian or median filtering to remove small dots
-kernel_size = 1  # Adjust the kernel size as needed
+kernel_size = 15 # Adjust the kernel size as needed
 filtered_img = cv2.GaussianBlur(inv_thresh_img, (kernel_size, kernel_size), 0)
 # Or use median filtering instead
 # filtered_img = cv2.medianBlur(inv_thresh_img, kernel_size)

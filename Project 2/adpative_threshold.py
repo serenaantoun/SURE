@@ -1,3 +1,6 @@
+"""
+Problem: Filtering not strong enough. 2nd close candidate.
+"""
 import cv2
 import numpy as np
 from matplotlib import pyplot as plt
@@ -19,7 +22,7 @@ max_val = 255
 # Apply binary thresholding to the grayscale image
 _, binary_thresh_img = cv2.threshold(gray_img_clahe, th, max_val, cv2.THRESH_BINARY)
 
-# Perform adaptive thresholding on the binary threshold image
+# Perform adaptive thresholding, change C value and blockSize to adjust filtering
 adaptive_thresh_img = cv2.adaptiveThreshold(binary_thresh_img, max_val, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, blockSize=51, C=5)
 
 # Apply morphological opening to remove small dots
