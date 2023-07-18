@@ -43,7 +43,7 @@ axs[0].set_title("Inverse Binary Threshold")
 axs[0].axis('off')
 
 axs[1].imshow(filtered_labels, cmap='gray')
-axs[1].set_title("Filtered Dots")
+axs[1].set_title("Connected Compononets Algorithim")
 axs[1].plot(dot_coords[:, 1], dot_coords[:, 0], 'r.', markersize=1)
 axs[1].axis('off')
 

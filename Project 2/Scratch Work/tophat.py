@@ -26,7 +26,7 @@ max_val = 255
 _, inv_thresh_img = cv2.threshold(gray_img_clahe, th, max_val, cv2.THRESH_BINARY_INV)
 
 # Apply white top-hat using scikit-image
-selem = morphology.disk(20)  # Adjust the disk size as needed
+selem = morphology.disk(5)  # Adjust the disk size as needed
 white_tophat_img = morphology.white_tophat(inv_thresh_img, selem)
 
 # Plotting the images
