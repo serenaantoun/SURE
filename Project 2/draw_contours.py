@@ -25,7 +25,7 @@ max_val = 255
 _, inv_binary_thresh_img = cv2.threshold(gray_img_clahe, th, max_val, cv2.THRESH_BINARY_INV)
 
 # Define the size of the structuring element for morphological opening
-kernel_size = 22  # Adjust the kernel size as needed
+kernel_size = 19  # Adjust the kernel size as needed
 
 # Perform morphological opening on the binary inverse threshold image
 kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel_size, kernel_size))
