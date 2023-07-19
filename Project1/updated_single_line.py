@@ -47,6 +47,7 @@ combined_points = np.concatenate((data_points, outside_points))
 # Compute the Voronoi diagram with combined points
 vor_combined = Voronoi(combined_points)
 
+
 # Plotting the data points and lines with smaller width and smaller dots
 fig, ax = plt.subplots()
 voronoi_plot_2d(vor_combined, ax=ax, show_vertices=False, line_colors='k', line_width=1)  # Adjust line_width here
@@ -55,9 +56,6 @@ ax.set_xlim(-10, width + 10)  # Adjust x-axis limits as needed
 ax.set_ylim(-10, height + 10)  # Adjust y-axis limits as needed
 ax.set_aspect('equal')
 
-# Draw the rectangle border
-# rect_x = [0, width, width, 0, 0]
-# rect_y = [0, 0, height, height, 0]
 
 # ax.plot(rect_x, rect_y, 'r-', linewidth=2)  # Adjust line style & color
 ax.plot([0, 0, width, width, 0], [0, height, height, 0, 0], 'k-')
@@ -70,6 +68,15 @@ for line in ax.lines:
 for point in combined_points[len(data_points):]:
     ax.plot(point[0], point[1], 'wo', markersize=3, markeredgewidth=0, markeredgecolor='white', color='white')
 
+
+regions = vor_combined.regions
+for i, region in enumerate(regions):
+    if region and -1 not in region:
+        print("Island", i)
+        for j, vertex_index in enumerate(region):
+            vertex = vor_combined.vertices[vertex_index]
+            print(f"vertex {j + 1}: {vertex[0]}, {vertex[1]}")
+            
 ax.set_xlim(0, width)
 ax.set_ylim(0, height)
 plt.show()
