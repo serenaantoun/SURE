@@ -51,13 +51,13 @@ for region in vor.regions:
         polygon = Polygon(vertices)
         offset_polygons.append(polygon)
 
-# Create grid cells
+# Create larger cells
 grid_cells = []
 for i in range(0, width, 300):
     for j in range(0, height, 300):
         grid_cells.append(box(i, j, i + 300, j + 300))
 
-# Merge Voronoi cells within each grid cell
+# Merge Voronoi cells within aggregated cells (merging the cells into one)
 aggregated_cells = []
 for grid_cell in grid_cells:
     merged_cells = [offset_polygon for offset_polygon in offset_polygons if offset_polygon.intersects(grid_cell)]
