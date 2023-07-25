@@ -3,7 +3,7 @@ import numpy as np
 from scipy.spatial import Voronoi
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
-import re
+
 
 # Setting the gold's dimension
 width, height = 2000, 2000
