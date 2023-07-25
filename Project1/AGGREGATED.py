@@ -77,7 +77,10 @@ ax.plot([0, 0, width, width, 0], [0, height, height, 0, 0], 'k-')
 
 # Visibly display the coordinated points for the silver particles only (color is blue)
 for point in points:
-    ax.plot(point[0], point[1], 'bo', markersize=1)
+    if point in outside_points:
+        ax.plot(point[0], point[1], 'wo', markersize=1)
+    else:
+        ax.plot(point[0], point[1], 'bo', markersize=1)
 
 ax.set_xlim(0, width)
 ax.set_ylim(0, height)
