@@ -17,6 +17,28 @@ points_input = input("Enter the coordinated points in the format of (x, y), (x, 
 points_str = re.findall(r"\((-?\d+(\.\d+)?), (-?\d+(\.\d+)?)\)", points_input)
 points = [(float(x), float(y)) for x, _, y, _ in points_str]
 
+# Define the "outside points" (these coordinates surround the gold's exterior border, eliminating the appearance of Voronoi infinite lines)
+outside_points = [
+    [-100.5, -100.5],
+    [-100.5, height + 100.5],
+    [width + 100.5, -100.5],
+    [width + 100.5, height + 100.5],
+    [width / 2, -100.5],
+    [width / 2, height + 100.5],
+    [-100.5, height / 2],
+    [width + 100.5, height / 2],
+    [width / 4, -100.5],
+    [width / 4, height + 100.5],
+    [3 * width / 4, -100.5],
+    [3 * width / 4, height + 100.5],
+    [-100.5, height / 4],
+    [width + 100.5, height / 4],
+    [-100.5, 3 * height / 4],
+    [width + 100.5, 3 * height / 4],
+]
+
+points.extend(outside_points)
+
 # Compute the Voronoi diagram (representation of the gold breaking with each silver particle in their own gold region/island)
 vor = Voronoi(points)
 
