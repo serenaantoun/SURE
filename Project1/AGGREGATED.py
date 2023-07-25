@@ -10,12 +10,21 @@ import re
 # Setting the gold's dimension
 width, height = 2000, 2000
 
+"""
+Manual Silver Coordinate Inputs
+
 # Prompt the user to enter the coordinated points for the silver particles
 points_input = input("Enter the coordinated points in the format of (x, y), (x, y), ...: ")
 
 # Extract the coordinates from the input string above
 points_str = re.findall(r"\((-?\d+(\.\d+)?), (-?\d+(\.\d+)?)\)", points_input)
 points = [(float(x), float(y)) for x, _, y, _ in points_str]
+"""
+
+# Generate random silver particles
+num_points = 800
+points = np.random.rand(num_points, 2) * [width, height]
+points = list(set(tuple(p) for p in points))[:num_points]
 
 # Define the "outside points" (these coordinates surround the gold's exterior border, eliminating the appearance of Voronoi infinite lines)
 outside_points = [
