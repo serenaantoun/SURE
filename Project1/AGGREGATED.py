@@ -1,5 +1,3 @@
-# aggregated voronoi diagram only - not clean code yet
-
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.spatial import Voronoi
@@ -9,17 +7,6 @@ import re
 
 # Setting the gold's dimension
 width, height = 2000, 2000
-
-"""
-Manual Silver Coordinate Inputs
-
-# Prompt the user to enter the coordinated points for the silver particles
-points_input = input("Enter the coordinated points in the format of (x, y), (x, y), ...: ")
-
-# Extract the coordinates from the input string above
-points_str = re.findall(r"\((-?\d+(\.\d+)?), (-?\d+(\.\d+)?)\)", points_input)
-points = [(float(x), float(y)) for x, _, y, _ in points_str]
-"""
 
 # Generate random silver particles
 num_points = 800
@@ -103,24 +90,26 @@ plt.savefig('aggregated_voronoi_diagram.png', dpi=300)
 with open('aggregated_vertices.txt', 'w') as file:
     for i, cell in enumerate(aggregated_cells):
         file.write(f"Aggregated Cell {i+1}:\n")
-        
+
         # check if the cell is a MultiPolygon
         if cell.geom_type == 'MultiPolygon':
             for polygon in cell:
-                vertices = list(polygon.exterior.coords)[:-1]  #[:-1] to exclude the last point which is the repeat of the first
+                vertices = list(polygon.exterior.coords)[:-1]
+                # Filter out negative vertices
+                vertices = [(x, y) for x, y in vertices if x >= 0 and y >= 0]
                 for j, vertex in enumerate(vertices):
                     x, y = vertex
                     vertex_label = f"Vertex {j + 1}"
                     file.write(f"{vertex_label}: {x}, {y}\n")
-        # if not a MultiPolygon, process as usual
         else:
-            vertices = list(cell.exterior.coords)[:-1]  #[:-1] to exclude the last point which is the repeat of the first
+            vertices = list(cell.exterior.coords)[:-1]
+            # Filter out negative vertices
+            vertices = [(x, y) for x, y in vertices if x >= 0 and y >= 0]
             for j, vertex in enumerate(vertices):
                 x, y = vertex
                 vertex_label = f"Vertex {j + 1}"
                 file.write(f"{vertex_label}: {x}, {y}\n")
         file.write('\n')
-
 
 # Show the plot
 plt.show()
