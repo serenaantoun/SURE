@@ -1,12 +1,33 @@
+"""
+----------------------------------------------------------
+Program: AGGREGATED.py
+Researchers: Kennedy Keyes, Serena Antoun, Kurt Enriquez
+Description: This file displays the aggregated Voronoi diagram for the gold's crack propagation model.
+Users can choose cell sizes. Everything will be printed in files/images.
+
+NOTE: Currently trying to offset cells and optimize smoothness...
+----------------------------------------------------------
+"""
+
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.spatial import Voronoi
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
-
 # Setting the gold's dimension
 width, height = 2000, 2000
+
+"""
+Manual Silver Particles
+
+# Prompt the user to enter the coordinated points for the silver particles
+points_input = input("Enter the coordinated points in the format of (x, y), (x, y), ...: ")
+
+# Extract the coordinates from the input string above
+points_str = re.findall(r"\((-?\d+(\.\d+)?), (-?\d+(\.\d+)?)\)", points_input)
+points = [(float(x), float(y)) for x, _, y, _ in points_str]
+"""
 
 # Generate random silver particles
 num_points = 800
@@ -46,12 +67,23 @@ for region in vor.regions:
         vertices = [vor.vertices[j] for j in region]
         polygon = Polygon(vertices)
         offset_polygons.append(polygon)
+"""
+Automatic for Testing
 
 # Create larger cells
 grid_cells = []
 for i in range(0, width, 300):
     for j in range(0, height, 300):
         grid_cells.append(box(i, j, i + 300, j + 300))
+"""
+
+# Create larger cells
+cell_size = int(input('Enter aggregated cell size: '))  # Ask user for cell size
+
+grid_cells = []
+for i in range(0, width, cell_size):
+    for j in range(0, height, cell_size):
+        grid_cells.append(box(i, j, i + cell_size, j + cell_size))
 
 # Merge Voronoi cells within aggregated cells (merging the cells into one)
 aggregated_cells = []
