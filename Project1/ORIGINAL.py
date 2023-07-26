@@ -121,6 +121,8 @@ with open('islands_and_vertices.txt', 'w') as file:
         island_index = i + 1
         file.write(f"Island {island_index}:\n")
         vertices = list(offset_polygon.exterior.coords)[:-1]
+        # Filter out negative vertices
+        vertices = [(x, y) for x, y in vertices if x >= 0 and y >= 0]
         for j, vertex in enumerate(vertices):
             x, y = vertex
             vertex_label = f"Vertex {j + 1}"

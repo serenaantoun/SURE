@@ -130,10 +130,10 @@ ax.set_aspect('equal')
 ax.set_title("Crack Propagation Model")
 
 # Save the plot as an image
-plt.savefig('voronoi_diagram.png', dpi=300)
+plt.savefig('gold_diagram.png', dpi=300)
 
 # Print the island and its vertices with labels to a text file
-with open('islands_and_vertices.txt', 'w') as file:
+with open('islands_vertices.txt', 'w') as file:
     file.write("Vertices for each island:\n")
     for i, cell in enumerate(aggregated_cells):
         island_index = i + 1
@@ -143,6 +143,8 @@ with open('islands_and_vertices.txt', 'w') as file:
 if cell.geom_type == 'MultiPolygon':
     for polygon in cell:
         vertices = list(polygon.exterior.coords)[:-1]
+        # Filter out negative vertices
+        vertices = [(x, y) for x, y in vertices if x >= 0 and y >= 0]
         for j, vertex in enumerate(vertices):
             x, y = vertex
             vertex_label = f"Vertex {j + 1}"
@@ -150,6 +152,8 @@ if cell.geom_type == 'MultiPolygon':
 # if not a MultiPolygon, process as usual
 else:
     vertices = list(cell.exterior.coords)[:-1]
+    # Filter out negative vertices
+    vertices = [(x, y) for x, y in vertices if x >= 0 and y >= 0]
     for j, vertex in enumerate(vertices):
         x, y = vertex
         vertex_label = f"Vertex {j + 1}"
