@@ -73,15 +73,15 @@ for region in vor.regions:
         polygon = Polygon(vertices)
         offset_polygon = polygon.buffer(-offset, join_style=2)
         offset_polygons.append(offset_polygon)
-"""
-Automatic for Testing
 
 # Create larger cells
 grid_cells = []
 for i in range(0, width, 300):
     for j in range(0, height, 300):
         grid_cells.append(box(i, j, i + 300, j + 300))
+
 """
+Manual Larger Cells
 
 # Create larger cells
 cell_size = int(input('Enter aggregated cell size: '))  # Ask user for cell size
@@ -90,6 +90,7 @@ grid_cells = []
 for i in range(0, width, cell_size):
     for j in range(0, height, cell_size):
         grid_cells.append(box(i, j, i + cell_size, j + cell_size))
+"""
 
 # Merge Voronoi cells within aggregated cells (merging the cells into one)
 aggregated_cells = []
