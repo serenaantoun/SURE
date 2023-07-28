@@ -1,11 +1,11 @@
 """
 ----------------------------------------------------------
-Program: AGGREGATED.py
-Researchers: Kennedy Keyes, Serena Antoun, Kurt Enriquez
+Program: aggregated_cells.py
+Researchers: Kennedy Keyes, Kurt Enriquez, Serena Antoun
 Description: This file displays the aggregated Voronoi diagram for the gold's crack propagation model.
 Users can choose cell sizes. Everything will be printed in files/images.
 
-NOTE: Currently trying to offset cells and optimize smoothness...
+NOTE: The cells are not producing an offset within this program...
 ----------------------------------------------------------
 """
 
@@ -14,12 +14,10 @@ import numpy as np
 from scipy.spatial import Voronoi
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
+import re
 
 # Setting the gold's dimension
 width, height = 2000, 2000
-
-"""
-Manual Silver Particles
 
 # Prompt the user to enter the coordinated points for the silver particles
 points_input = input("Enter the coordinated points in the format of (x, y), (x, y), ...: ")
@@ -27,12 +25,13 @@ points_input = input("Enter the coordinated points in the format of (x, y), (x, 
 # Extract the coordinates from the input string above
 points_str = re.findall(r"\((-?\d+(\.\d+)?), (-?\d+(\.\d+)?)\)", points_input)
 points = [(float(x), float(y)) for x, _, y, _ in points_str]
-"""
 
-# Generate random silver particles
+"""
+# Dedicated space for generating random silver particles (TESTING PURPOSES ONLY)
 num_points = 800
 points = np.random.rand(num_points, 2) * [width, height]
 points = list(set(tuple(p) for p in points))[:num_points]
+"""
 
 # Define the "outside points" (these coordinates surround the gold's exterior border, eliminating the appearance of Voronoi infinite lines)
 outside_points = [
@@ -67,15 +66,6 @@ for region in vor.regions:
         vertices = [vor.vertices[j] for j in region]
         polygon = Polygon(vertices)
         offset_polygons.append(polygon)
-        
-# Create larger cells
-grid_cells = []
-for i in range(0, width, 300):
-    for j in range(0, height, 300):
-        grid_cells.append(box(i, j, i + 300, j + 300))
-
-"""
-Manual Larger Cells
 
 # Create larger cells
 cell_size = int(input('Enter aggregated cell size: '))  # Ask user for cell size
@@ -84,6 +74,14 @@ grid_cells = []
 for i in range(0, width, cell_size):
     for j in range(0, height, cell_size):
         grid_cells.append(box(i, j, i + cell_size, j + cell_size))
+
+"""
+# Dedicated space for automatic cell sizes (TESTING PURPOSES ONLY)
+# Create larger cells
+grid_cells = []
+for i in range(0, width, 300):
+    for j in range(0, height, 300):
+        grid_cells.append(box(i, j, i + 300, j + 300))
 """
 
 # Merge Voronoi cells within aggregated cells (merging the cells into one)

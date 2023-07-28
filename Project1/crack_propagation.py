@@ -1,7 +1,7 @@
 """
 ----------------------------------------------------------
-Program: ORIGINAL.py
-Researchers: Kennedy Keyes, Serena Antoun, Kurt Enriquez
+Program: crack_propagation.py
+Researchers: Kennedy Keyes Kurt Enriquez, Serena Antoun
 Description: This file displays the original Voronoi diagram for the gold's crack propagation model.
 Users can label the islands/vertices and output an offset if wanted. Everything will be printed in files/images.
 
@@ -19,21 +19,19 @@ import re
 # Setting the gold's dimension
 width, height = 2000, 2000
 
-"""
-Manual Silver Particles
-
 # Prompt the user to enter the coordinated points for the silver particles
 points_input = input("Enter the coordinated points in the format of (x, y), (x, y), ...: ")
 
 # Extract the coordinates from the input string above
 points_str = re.findall(r"\((-?\d+(\.\d+)?), (-?\d+(\.\d+)?)\)", points_input)
 points = [(float(x), float(y)) for x, _, y, _ in points_str]
-"""
 
-# Generate random silver particles
+"""
+# Dedicated space for generating random silver particles (TESTING PURPOSES ONLY)
 num_points = 800
 points = np.random.rand(num_points, 2) * [width, height]
 points = list(set(tuple(p) for p in points))[:num_points]
+"""
 
 # Define the "outside points" (these coordinates surround the gold's exterior border, eliminating the appearance of Voronoi infinite lines)
 outside_points = [
@@ -130,10 +128,10 @@ ax.set_aspect('equal')
 ax.set_title("Crack Propagation Model")
 
 # Save the plot as an image
-plt.savefig('voronoi_diagram.png', dpi=300)
+plt.savefig('crack_propagation_model.png', dpi=300)
 
 # Print the island and its vertices with labels to a text file
-with open('islands_and_vertices.txt', 'w') as file:
+with open('cp_vertices.txt', 'w') as file:
     file.write("Vertices for each island:\n")
     for i, offset_polygon in enumerate(offset_polygons):
         island_index = i + 1
