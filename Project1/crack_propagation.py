@@ -131,7 +131,7 @@ ax.set_title("Crack Propagation Model")
 plt.savefig('crack_propagation_model.png', dpi=300)
 
 # Print the island and its vertices with labels to a text file
-with open('cp_vertices.txt', 'w') as file:
+with open('crack_propagation_vertices.txt', 'w') as file:
     file.write("Vertices for each island:\n")
     for i, offset_polygon in enumerate(offset_polygons):
         island_index = i + 1
