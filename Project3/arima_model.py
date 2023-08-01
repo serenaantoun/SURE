@@ -24,7 +24,7 @@ def plot_points(data):
     plt.grid(True)
     plt.show()
 
-if name == "main":
+if __name__ == "__main__":
     filename = "/Users/antoun.serenaa/Desktop/SURE-Local/Project3/data.csv"
     data = read_data_from_csv(filename)
     plot_points(data)
