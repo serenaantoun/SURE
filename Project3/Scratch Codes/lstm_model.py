@@ -50,10 +50,11 @@ testX = np.reshape(testX, (testX.shape[0], 1, testX.shape[1]))
 
 # Create and fit the LSTM network
 model = Sequential()
-model.add(LSTM(4, input_shape=(1, look_back)))
+model.add(LSTM(50, return_sequences=True, input_shape=(1, look_back))) # Increase units, add return_sequences=True for stacking
+model.add(LSTM(50)) # Add second LSTM layer
 model.add(Dense(1))
 model.compile(loss='mean_squared_error', optimizer='adam')
-model.fit(trainX, trainY, epochs=100, batch_size=1, verbose=2)
+model.fit(trainX, trainY, epochs=200, batch_size=1, verbose=2) # Increase epochs
 
 # Make predictions
 trainPredict = model.predict(trainX)
@@ -64,10 +65,6 @@ trainPredict = scaler.inverse_transform(trainPredict)
 trainY = scaler.inverse_transform([trainY])
 testPredict = scaler.inverse_transform(testPredict)
 testY = scaler.inverse_transform([testY])
-
-# Write predictions to text files
-np.savetxt('trainPredict.txt', trainPredict)
-np.savetxt('testPredict.txt', testPredict)
 
 # Shift train predictions for plotting
 trainPredictPlot = np.empty_like(dataset)
@@ -112,7 +109,7 @@ ax1.set_ylim(y_min - y_pad, y_max + y_pad)
 # Plot original data and testing predictions in the second subplot
 ax2.plot(t_test, scaler.inverse_transform(dataset[len(dataset)-len(testPredict):]), 'ko', markersize=3, label='Training Data')
 
-ax2.plot(t_test, smooth_predictions, 'g', label='Smooth Testing Curve')  # Reuse the smooth_predictions from above
+ax2.plot(t_test, smooth_predictions, 'r', label='Smooth Testing Curve')  # Reuse the smooth_predictions from above
 ax2.set_xlabel('Time')
 ax1.set_ylabel('Response')
 ax2.set_title('Training Data and Testing Curve')
