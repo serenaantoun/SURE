@@ -31,7 +31,7 @@ def plot_difference(data, diff_values):
     plt.show()
 
 if __name__ == "__main__":
-    filename = "/Users/antoun.serenaa/Desktop/SURE-Local/Project3/data.csv"
+    filename = "data.csv"
     data = read_data_from_csv(filename)
 
     print("Curve 1:")
