@@ -49,7 +49,7 @@ def arima_modeling(data, order):
 
     print("Length of Forecasted Data:", len(predicted_target))
     print("Length of Original Data:", len(data['y2']))
-    
+
     return predicted_target
 
 if __name__ == "__main__":
@@ -60,7 +60,7 @@ if __name__ == "__main__":
     preprocessed_data = read_data_from_csv(filename)
 
     # ARIMA Modeling
-    order = (1, 0, 1)  # You can change the order based on your model selection
+    order = (1, 5, 1)  # You can change the order based on your model selection
     predicted_target = arima_modeling(preprocessed_data, order)
 
     # Calculate the difference values
@@ -76,6 +76,7 @@ if __name__ == "__main__":
     plt.grid(True)
     plt.show()
 
+    """
     # Plot the difference values
     plt.plot(data['x2'], diff_values, color='green', label='Difference of Y Values', linewidth=2)
     plt.xlabel('X Values')
@@ -84,4 +85,4 @@ if __name__ == "__main__":
     plt.legend()
     plt.grid(True)
     plt.show()
-
+    """
