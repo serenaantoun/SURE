@@ -36,14 +36,14 @@ def evaluate_arima_model(model_fit, test_diff_values):
 def mean_squared_error(y_true, y_pred):
     return np.mean((y_true - y_pred) ** 2)
 
-def random_search_arima(diff_values, num_iterations=30):
+def random_search_arima(diff_values, num_iterations=10):
     best_mse = float('inf')
     best_order = None
 
     for _ in range(num_iterations):
-        p = random.randint(0, 5)
-        d = random.randint(0, 5)
-        q = random.randint(0, 5)
+        p = random.randint(0, 3)
+        d = random.randint(0, 3)
+        q = random.randint(0, 3)
         order = (p, d, q)
 
         model_fit = arima_modeling(diff_values, order)

@@ -4,11 +4,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from statsmodels.tsa.arima.model import ARIMA
 
-import csv
-import matplotlib.pyplot as plt
-
 def read_data_from_csv(filename):
-    data = {'x1': [], 'y1': [], 'x2': [], 'y2': []}
+    data = {'x': [], 'y1': [], 'x2': [], 'y2': []}
     with open(filename, 'r') as csvfile:
         reader = csv.reader(csvfile)
         next(reader)  # Skip the header row
@@ -17,7 +14,7 @@ def read_data_from_csv(filename):
                 x_val = float(row[0])
                 y_val_1 = float(row[1]) / 190.7386421
                 y_val_2 = float(row[2]) / 408.2706342
-                data['x1'].append(x_val)
+                data['x'].append(x_val)
                 data['y1'].append(y_val_1)
                 data['x2'].append(x_val)
                 data['y2'].append(y_val_2)
@@ -27,62 +24,68 @@ def calculate_difference(data):
     diff_values = [y2 - y1 for y1, y2 in zip(data['y1'], data['y2'])]
     return diff_values
 
+def split_data(data, split_x):
+    train_data = {'x': [], 'diff_values': []}
+    test_data = {'x': [], 'diff_values': []}
+    for x, diff_value in zip(data['x'], data['diff_values']):
+        if x <= split_x:
+            train_data['x'].append(x)
+            train_data['diff_values'].append(diff_value)
+        else:
+            test_data['x'].append(x)
+            test_data['diff_values'].append(diff_value)
+    return train_data, test_data
 
-def arima_modeling(data, order):
-   
-    # Convert the preprocessed data to a Pandas DataFrame
-    df = pd.DataFrame({'x': data['x1'], 'diff_values': calculate_difference(data)})
+def arima_modeling(train_data, order):
+    # Convert the training data to a Pandas DataFrame
+    df_train = pd.DataFrame({'x': train_data['x'], 'diff_values': train_data['diff_values']})
     
     # Fit the ARIMA model
-    model = ARIMA(df['diff_values'], order=order)
+    model = ARIMA(df_train['diff_values'], order=order)
     model_fit = model.fit()
 
+    return model_fit
+
+def arima_prediction(model_fit, future_steps):
     # Make predictions
-    # Adjust the forecasted steps to match the length of the original data
-    start_idx = len(df)
-    end_idx = start_idx + len(data['x2']) - 1
-    predictions = model_fit.predict(start=start_idx, end=end_idx)
+    predictions = model_fit.forecast(steps=future_steps)
 
-    # Calculate the predicted 'target' values by adding the forecasted differences to the 'y' values
-    predicted_target = df['diff_values'].iloc[-1] + np.cumsum(predictions)
+    # Calculate the predicted 'diff_values' by adding the forecasted differences to the last observed 'diff_value'
+    predicted_diff_values = np.concatenate((model_fit.fittedvalues, np.cumsum(predictions)))
 
+    print("Length of Forecasted Data:", len(predicted_diff_values))
 
-    print("Length of Forecasted Data:", len(predicted_target))
-    print("Length of Original Data:", len(data['y2']))
-
-    return predicted_target
+    return predicted_diff_values
 
 if __name__ == "__main__":
     filename = "data.csv"
     data = read_data_from_csv(filename)
 
-    # Preprocess the data
-    preprocessed_data = read_data_from_csv(filename)
+    # Calculate the difference values
+    data['diff_values'] = calculate_difference(data)
+
+
+    # Split the data into training and test sets
+    split_x = 43.5
+    train_data, test_data = split_data(data, split_x)
 
     # ARIMA Modeling
     order = (1, 5, 1)  # You can change the order based on your model selection
-    predicted_target = arima_modeling(preprocessed_data, order)
+    model_fit = arima_modeling(train_data, order)
 
-    # Calculate the difference values
-    diff_values = calculate_difference(preprocessed_data)
+    # ARIMA Prediction
+    future_steps = len(test_data['x'])
+    predicted_diff_values = arima_prediction(model_fit, future_steps)
 
-    # Plot the actual 'target' values and the predicted 'target' values
-    plt.plot(data['x2'], data['y2'], label='Actual Target', color='blue', marker='o', markersize=4)
-    plt.plot(data['x2'], predicted_target, label='Predicted Target', color='red', marker='x', markersize=4)
-    plt.xlabel('X Values')
-    plt.ylabel('Target Values')
-    plt.title('Actual vs. Predicted Target Values')
-    plt.legend()
-    plt.grid(True)
-    plt.show()
+    # Plot the actual 'diff_values' and the predicted 'diff_values'
+plt.plot(data['x'], data['diff_values'], label='Actual Diff Values', color='blue', marker='o', markersize=4)
+plt.plot(test_data['x'], predicted_diff_values[:len(test_data['x'])], label='Predicted Diff Values', color='red', marker='x', markersize=4)
+plt.xlabel('X Values')
+plt.ylabel('Diff Values')
+plt.title('Actual vs. Predicted Diff Values')
+plt.legend()
+plt.grid(True)
+print(model_fit.summary())
+plt.show()
 
-    """
-    # Plot the difference values
-    plt.plot(data['x2'], diff_values, color='green', label='Difference of Y Values', linewidth=2)
-    plt.xlabel('X Values')
-    plt.ylabel('Difference')
-    plt.title('Difference between Actual and Target')
-    plt.legend()
-    plt.grid(True)
-    plt.show()
-    """
+
