@@ -1,15 +1,17 @@
 import pandas as pd
-from statsmodels.tsa.stattools import adfuller, kpss
+from statsmodels.tsa.stattools import adfuller
 
-# Load data from data.csv
+# Load data from the CSV file 'data.csv'
 data = pd.read_csv('data.csv')
 
-# Create a time series object with 'y' as the value and 'x' as the index
+# Create a time series object using 'y' as values and 'x' as the index
 time_series = pd.Series(data['y'].values, index=data['x'])
 
 # Perform the Augmented Dickey-Fuller (ADF) test
 result_adf = adfuller(time_series)
-print("ADF Test:")
-print("ADF Statistic:", result_adf[0])
-print("p-value:", result_adf[1])
-print("Critical Values:", result_adf[4])
+
+# Print the results of the ADF test
+print("Augmented Dickey-Fuller Test:")
+print("ADF Statistic:", result_adf[0])  # Test statistic
+print("p-value:", result_adf[1])        # p-value
+print("Critical Values:", result_adf[4])  # Critical values at different significance levels
