@@ -6,7 +6,7 @@ Description: This file performs a time series analysis using an ARIMA (Autoregre
 Users can analyze manually to confirm if the model is accurate with its predictions, with the goal of the sensor predicting the most 
 optimal dosage upon immediate injection.
 
-NOTE: Lines 40 to 43 and 49 to 54 allows the manual analysis... this needs fixing my bad
+NOTE: Lines 42 to 45 and 51 to 56 allows the manual analysis...
 ----------------------------------------------------------
 """
 
