@@ -1,3 +1,14 @@
+"""
+----------------------------------------------------------
+Program: preliminary_arima.py
+Researchers: Kennedy Keyes, Kurt Enriquez, Serena Antoun
+Description: This file performs a time series analysis using an ARIMA (Autoregressive Integrated Moving Average) model on a given dataset.
+Users can analyze manually to configure if the model is accurate with its predictions, so it will be used for the personalization of medicine.
+
+NOTE: Lines 40 to 43 and 49 to 54 allows the manual analysis... this needs fixing my bad
+----------------------------------------------------------
+"""
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
@@ -10,13 +21,14 @@ df = pd.read_csv('data.csv')
 y1 = np.array(df['y'])
 y2 = np.array(df['target'])
 
+# Normalize data selected based on where biggest dip was in the curve
 y1_norm = y1/y1[78]
 y2_norm = y2/y2[78]
 
 y = y2_norm - y1_norm
 t = np.array(df['x'])
 
-# determines pdq values for the data set
+# Determines pdq values for the data set
 model = pm.auto_arima(y, seasonal=False, stepwise=True, suppress_warnings=True)
 
 # prints out pdq values
