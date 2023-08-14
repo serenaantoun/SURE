@@ -3,7 +3,8 @@
 Program: preliminary_arima.py
 Researchers: Kennedy Keyes, Kurt Enriquez, Serena Antoun
 Description: This file performs a time series analysis using an ARIMA (Autoregressive Integrated Moving Average) model on a given dataset.
-Users can analyze manually to configure if the model is accurate with its predictions, so it will be used for the personalization of medicine.
+Users can analyze manually to confirm if the model is accurate with its predictions, with the goal of the sensor predicting the most 
+optimal dosage upon immediate injection.
 
 NOTE: Lines 40 to 43 and 49 to 54 allows the manual analysis... this needs fixing my bad
 ----------------------------------------------------------
