@@ -1,3 +1,9 @@
+"""
+This program performs the Augmented Dickey-Fuller (ADF) test to check if a time series is stationary.
+This program calculates the ADF Statistic and the p-value. Check the ADF Documentation for instruction 
+on how to interpret the results of the ADF test.
+"""
+
 import pandas as pd
 from statsmodels.tsa.stattools import adfuller
 
