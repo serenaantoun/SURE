@@ -14,18 +14,18 @@ image = cv2.imread("ACF.jpg")
 gray_img = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
 # Apply CLAHE (Contrast Limited Adaptive Histogram Equalization) for better contrast
-clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
+clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))  # increase clipLimit for more contrast
 gray_img_clahe = clahe.apply(gray_img)
 
+# Set threshold value and maximum pixel value. Higher th value = stronger contrast
+th = 80  
+max_val = 255  
 
-th = 80  # ?
-max_val = 255  # Max Value of Pixel
-
-
+# Explain parameters
 _, inv_binary_thresh_img = cv2.threshold(gray_img_clahe, th, max_val, cv2.THRESH_BINARY_INV)
 
 # Define the size of the structuring element for morphological opening
-kernel_size = 19  # Adjust the kernel size as needed to control dot filtering
+kernel_size = 19  # Adjust the kernel size as needed to control dot filtering, higher = more filtering
 
 # Perform morphological opening on the binary inverse threshold image
 kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel_size, kernel_size))

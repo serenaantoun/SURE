@@ -35,14 +35,17 @@ opened_img = cv2.morphologyEx(inv_binary_thresh_img, cv2.MORPH_OPEN, kernel)
 # Plotting the images
 fig, axs = plt.subplots(1, 3, figsize=(12, 4))
 
+# Plot Binary Inverse Threshold image
 axs[0].imshow(inv_binary_thresh_img, cmap='gray')
 axs[0].set_title("Binary Inverse Threshold")
 axs[0].axis('off')
 
+# Plot Morphological Opening image
 axs[1].imshow(opened_img, cmap='gray')
 axs[1].set_title("Morphological Opening")
 axs[1].axis('off')
 
+# Plot original image
 axs[2].imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
 axs[2].set_title("Original Image")
 axs[2].axis('off')
